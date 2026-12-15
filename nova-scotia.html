@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Scotia HST Calculator (14%) with Tip</title>
+<meta name="description" content="Calculate the 14% HST in Nova Scotia, before or after tax, with tip. Free, in English and French.">
+<link rel="canonical" href="https://narayun0614.github.io/taxes/nova-scotia.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nova Scotia HST Calculator (14%) with Tip">
+<meta property="og:description" content="Calculate the 14% HST in Nova Scotia, before or after tax, with tip. Free, in English and French.">
+<meta property="og:url" content="https://narayun0614.github.io/taxes/nova-scotia.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nova Scotia HST Calculator (14%) with Tip", "url": "https://narayun0614.github.io/taxes/nova-scotia.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": ["en", "fr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230f7b5f%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%25%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--text:#1d2420;--muted:#5f6b64;--line:#e2e6e3;--accent:#0f7b5f;--accent-soft:#e3f3ed;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--card:#1b201d;--text:#e8ece9;--muted:#9aa69f;--line:#2c3430;--accent:#4cc9a0;--accent-soft:#1d3a30;--err:#f2b8b5}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
+.back{color:var(--accent);text-decoration:none;font-size:.9rem}
+h1{font-size:1.35rem;margin:12px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:10px;margin-bottom:16px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:10px 6px;border-radius:8px;font-size:.88rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.amount{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card)}
+.amount:focus-within{border-color:var(--accent)}
+.amount span{color:var(--muted);font-size:1.2rem}
+.amount input{flex:1;border:0;background:transparent;color:var(--text);font-size:1.6rem;padding:12px 8px;outline:none;min-width:0}
+.err{color:var(--err);font-size:.85rem;min-height:1.2em;margin:6px 0 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}
+.row.total{font-size:1.2rem;font-weight:700;color:var(--accent)}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.tips button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.95rem}
+.tips button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tips input{width:96px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--card);color:var(--text);font-size:.95rem}
+.tips input:focus{outline:none;border-color:var(--accent)}
+.check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text);margin:8px 0 4px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+h2{font-size:1.05rem;margin:0 0 8px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+.prov{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prov:hover{border-color:var(--accent)}
+.prov b{font-size:1.1rem}
+.prov small{display:block;color:var(--muted);font-size:.9rem}
+.prov .arrow{color:var(--accent);font-size:1.3rem}
+.soon{color:var(--muted);font-size:.9rem;text-align:center;margin:16px 0}
+.group{font-size:.9rem;font-weight:600;color:var(--muted);margin:20px 0 10px}
+footer{font-size:.8rem;color:var(--muted);text-align:center;margin-top:24px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="./" data-i18n="back">← Other provinces</a>
+    <button class="lang" id="lang" type="button" aria-label="Français">FR</button>
+  </div>
+  <h1 data-i18n="title">Nova Scotia HST calculator</h1>
+  <p class="sub" data-i18n="subtitle">HST 14% (5% federal + 9% provincial)</p>
+
+  <section class="card">
+    <div class="seg" role="group">
+      <button type="button" id="m-fwd" aria-pressed="true" data-i18n="modeFwd">Before tax → total</button>
+      <button type="button" id="m-rev" aria-pressed="false" data-i18n="modeRev">Total → before tax</button>
+    </div>
+    <label for="amt" id="amt-label">Price before tax</label>
+    <div class="amount"><span aria-hidden="true">$</span><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+    <p class="err" id="err" role="alert"></p>
+    <div>
+      <div class="row"><span data-i18n="subtotal">Price before tax</span><span id="r-sub">—</span></div>
+      <div class="row"><span id="l-tax-0">HST (14%)</span><span id="r-tax-0">—</span></div>
+      <div class="row total"><span data-i18n="total">Total with tax</span><span id="r-tot">—</span></div>
+    </div>
+    <p class="note" id="round-note" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="tipTitle">Tip (optional)</h2>
+    <div class="tips" id="tips">
+      <button type="button" data-tip="0" aria-pressed="true" data-i18n="none">None</button>
+      <button type="button" data-tip="15" aria-pressed="false">15%</button>
+      <button type="button" data-tip="18" aria-pressed="false">18%</button>
+      <button type="button" data-tip="20" aria-pressed="false">20%</button>
+      <input id="tip-custom" inputmode="decimal" autocomplete="off" placeholder="Other %" aria-label="%">
+    </div>
+    <p class="err" id="tip-err" role="alert"></p>
+    <label class="check"><input type="checkbox" id="tip-after"> <span data-i18n="tipAfter">Tip on the total with tax</span></label>
+    <div>
+      <div class="row"><span data-i18n="tipAmt">Tip</span><span id="r-tip">—</span></div>
+      <div class="row total"><span data-i18n="grand">Total to pay</span><span id="r-grand">—</span></div>
+    </div>
+    <p class="note" data-i18n="tipNote">Some people tip on the pre-tax price and others on the total. Pick your method.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <details><summary data-i18n="q1">What is the HST rate in Nova Scotia?</summary><p data-i18n="a1">Purchases in Nova Scotia are subject to a 14% Harmonized Sales Tax (HST), which combines the 5% federal portion and a 9% provincial portion into a single tax. The rate went down from 15% to 14% on April 1, 2025.</p></details>
+    <details><summary data-i18n="q2">Is everything taxed?</summary><p data-i18n="a2">No. Some goods and services are zero-rated or exempt, such as most basic groceries and prescription drugs. For a specific case, check with the Canada Revenue Agency.</p></details>
+    <details><summary data-i18n="q3">How do I find the pre-tax price from the total?</summary><p data-i18n="a3">Divide the total by 1.14. For example, $114.00 ÷ 1.14 = $100.00. The result can be off by one cent because of rounding.</p></details>
+    <details><summary data-i18n="q4">How much should I tip in Nova Scotia?</summary><p data-i18n="a4">At restaurants, people usually tip between 15% and 20%. Some calculate the tip on the pre-tax amount and others on the total with tax.</p></details>
+  </section>
+
+  <footer>
+    <p data-i18n="disclaimer">Independent tool, not affiliated with the Canada Revenue Agency or any provincial or territorial government. For information only.</p>
+    <p data-i18n="updated">Rates checked in December 2026.</p>
+  </footer>
+</main>
+
+<script>
+const CFG = {"taxes": [{"r": 14000, "label": {"fr": "TVH (14 %)", "en": "HST (14%)"}}], "text": {"fr": {"langBtn": "EN", "langLabel": "English", "back": "← Autres provinces", "modeFwd": "Avant taxes → total", "modeRev": "Total → avant taxes", "labelFwd": "Prix avant taxes", "labelRev": "Montant total, taxes incluses", "placeholder": "0,00", "subtotal": "Prix avant taxes", "total": "Total avec taxes", "tipTitle": "Pourboire (optionnel)", "none": "Aucun", "tipPh": "Autre %", "tipAfter": "Calculer sur le total avec taxes", "tipAmt": "Pourboire", "grand": "Total à payer", "roundNote": "Aucun prix avant taxes ne donne exactement ce total : le résultat le plus proche est affiché (écart d'arrondi d'un cent).", "errInvalid": "Entrez un montant valide (ex. 25,99).", "errTip": "Entrez un pourcentage entre 0 et 100.", "faqTitle": "Questions fréquentes", "updated": "Taux vérifiés en décembre 2026.", "tipNote": "Certaines personnes calculent le pourboire avant taxes, d'autres sur le total. Choisissez votre méthode.", "disclaimer": "Outil indépendant, non affilié à l'Agence du revenu du Canada ni à aucun gouvernement provincial ou territorial. À titre informatif seulement.", "q2": "Est-ce que tout est taxable ?", "q3": "Comment trouver le prix avant taxes à partir du total ?", "a3": "Divisez le total par 1,14. Par exemple, 114,00 $ ÷ 1,14 = 100,00 $. Le résultat peut varier d'un cent à cause de l'arrondi.", "q4": "Combien laisser de pourboire en Nouvelle-Écosse ?", "a4": "Au restaurant, on laisse généralement entre 15 % et 20 %. Certaines personnes le calculent avant taxes, d'autres sur le total avec taxes.", "docTitle": "Calculateur de TVH Nouvelle-Écosse (14 %) avec pourboire", "metaDesc": "Calculez la TVH de 14 % en Nouvelle-Écosse, avant ou après taxes, avec pourboire. Gratuit, en français et en anglais.", "title": "Calculateur de TVH Nouvelle-Écosse", "subtitle": "TVH 14 % (5 % fédéral + 9 % provincial)", "q1": "Quel est le taux de TVH en Nouvelle-Écosse ?", "a1": "Les achats en Nouvelle-Écosse sont soumis à une taxe de vente harmonisée (TVH) de 14 %, qui combine la part fédérale de 5 % et une part provinciale de 9 % en une seule taxe. Le taux est passé de 15 % à 14 % le 1er avril 2025.", "a2": "Non. Certains biens et services sont détaxés ou exonérés, comme la plupart des produits alimentaires de base et les médicaments sur ordonnance. Pour un cas précis, vérifiez auprès de l'Agence du revenu du Canada."}, "en": {"langBtn": "FR", "langLabel": "Français", "back": "← Other provinces", "modeFwd": "Before tax → total", "modeRev": "Total → before tax", "labelFwd": "Price before tax", "labelRev": "Total amount, tax included", "placeholder": "0.00", "subtotal": "Price before tax", "total": "Total with tax", "tipTitle": "Tip (optional)", "none": "None", "tipPh": "Other %", "tipAfter": "Tip on the total with tax", "tipAmt": "Tip", "grand": "Total to pay", "roundNote": "No pre-tax price gives exactly this total, so the closest result is shown (one-cent rounding difference).", "errInvalid": "Enter a valid amount (e.g. 25.99).", "errTip": "Enter a percentage between 0 and 100.", "faqTitle": "Frequently asked questions", "updated": "Rates checked in December 2026.", "tipNote": "Some people tip on the pre-tax price and others on the total. Pick your method.", "disclaimer": "Independent tool, not affiliated with the Canada Revenue Agency or any provincial or territorial government. For information only.", "q2": "Is everything taxed?", "q3": "How do I find the pre-tax price from the total?", "a3": "Divide the total by 1.14. For example, $114.00 ÷ 1.14 = $100.00. The result can be off by one cent because of rounding.", "q4": "How much should I tip in Nova Scotia?", "a4": "At restaurants, people usually tip between 15% and 20%. Some calculate the tip on the pre-tax amount and others on the total with tax.", "docTitle": "Nova Scotia HST Calculator (14%) with Tip", "metaDesc": "Calculate the 14% HST in Nova Scotia, before or after tax, with tip. Free, in English and French.", "title": "Nova Scotia HST calculator", "subtitle": "HST 14% (5% federal + 9% provincial)", "q1": "What is the HST rate in Nova Scotia?", "a1": "Purchases in Nova Scotia are subject to a 14% Harmonized Sales Tax (HST), which combines the 5% federal portion and a 9% provincial portion into a single tax. The rate went down from 15% to 14% on April 1, 2025.", "a2": "No. Some goods and services are zero-rated or exempt, such as most basic groceries and prescription drugs. For a specific case, check with the Canada Revenue Agency."}}};
+const DEFAULT_LANG = "en";
+const T = CFG.text;
+const $ = id => document.getElementById(id);
+
+function getLang() {
+  try {
+    const saved = localStorage.getItem("ca-tax-lang");
+    if (saved === "fr" || saved === "en") return saved;
+  } catch (e) {}
+  const nav = (navigator.language || "").toLowerCase();
+  if (nav.startsWith("fr")) return "fr";
+  if (nav.startsWith("en")) return "en";
+  return DEFAULT_LANG;
+}
+function saveLang() {
+  try { localStorage.setItem("ca-tax-lang", lang); } catch (e) {}
+}
+
+let lang = getLang();
+let mode = "fwd";
+let tipPct = 0;
+const SUM_R = CFG.taxes.reduce((a, t) => a + t.r, 0);
+
+function money(cents) {
+  return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
+}
+
+// Each tax is rounded half-up to the cent, computed in integer cents to avoid floating-point errors.
+function taxList(sub) { return CFG.taxes.map(t => Math.floor((sub * t.r + 50000) / 100000)); }
+function totalOf(sub) { return sub + taxList(sub).reduce((a, b) => a + b, 0); }
+
+function parseNum(str) {
+  const s = str.trim().replace(/[\s$%]/g, "").replace(",", ".");
+  if (s === "") return null;
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+
+function clearResults() {
+  document.querySelectorAll("[id^=r-]").forEach(el => { el.textContent = "—"; });
+}
+
+function recalc() {
+  const t = T[lang];
+  const v = parseNum($("amt").value);
+  const note = $("round-note");
+  note.hidden = true;
+
+  if (v === null) { $("err").textContent = ""; clearResults(); return; }
+  if (isNaN(v) || v > 1e9) { $("err").textContent = t.errInvalid; clearResults(); return; }
+  $("err").textContent = "";
+
+  const cents = Math.round(v * 100);
+  let sub = cents;
+  if (mode === "rev") {
+    const guess = Math.round(cents * 100000 / (100000 + SUM_R));
+    sub = guess;
+    for (const d of [0, -1, 1, -2, 2]) {
+      if (guess + d >= 0 && totalOf(guess + d) === cents) { sub = guess + d; break; }
+    }
+  }
+  const taxes = taxList(sub);
+  const tot = sub + taxes.reduce((a, b) => a + b, 0);
+  if (mode === "rev" && tot !== cents) { note.textContent = t.roundNote; note.hidden = false; }
+
+  const base = $("tip-after").checked ? tot : sub;
+  const tip = Math.round(base * tipPct / 100);
+
+  $("r-sub").textContent = money(sub);
+  taxes.forEach((c, i) => { $("r-tax-" + i).textContent = money(c); });
+  $("r-tot").textContent = money(tot);
+  $("r-tip").textContent = money(tip);
+  $("r-grand").textContent = money(tot + tip);
+}
+
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.docTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  CFG.taxes.forEach((tax, i) => { $("l-tax-" + i).textContent = tax.label[lang]; });
+  document.querySelectorAll("#tips button:not([data-tip='0'])").forEach(b => { b.textContent = b.dataset.tip + (lang === "fr" ? " %" : "%"); });
+  $("lang").textContent = t.langBtn;
+  $("lang").setAttribute("aria-label", t.langLabel);
+  $("amt").placeholder = t.placeholder;
+  $("tip-custom").placeholder = t.tipPh;
+  $("amt-label").textContent = mode === "fwd" ? t.labelFwd : t.labelRev;
+  if ($("tip-err").textContent) $("tip-err").textContent = t.errTip;
+  recalc();
+}
+
+function setMode(m) {
+  mode = m;
+  $("m-fwd").setAttribute("aria-pressed", m === "fwd");
+  $("m-rev").setAttribute("aria-pressed", m === "rev");
+  $("amt-label").textContent = m === "fwd" ? T[lang].labelFwd : T[lang].labelRev;
+  recalc();
+}
+
+function pressTip(btn) {
+  document.querySelectorAll("#tips button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+}
+
+$("lang").addEventListener("click", () => { lang = lang === "fr" ? "en" : "fr"; saveLang(); applyLang(); });
+$("m-fwd").addEventListener("click", () => setMode("fwd"));
+$("m-rev").addEventListener("click", () => setMode("rev"));
+$("amt").addEventListener("input", recalc);
+$("tip-after").addEventListener("change", recalc);
+
+document.querySelectorAll("#tips button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    tipPct = Number(btn.dataset.tip);
+    $("tip-custom").value = "";
+    $("tip-err").textContent = "";
+    pressTip(btn);
+    recalc();
+  });
+});
+
+$("tip-custom").addEventListener("input", e => {
+  const v = parseNum(e.target.value);
+  if (v === null) {
+    $("tip-err").textContent = "";
+    tipPct = 0;
+    pressTip(document.querySelector('#tips button[data-tip="0"]'));
+  } else if (isNaN(v) || v > 100) {
+    $("tip-err").textContent = T[lang].errTip;
+    return;
+  } else {
+    $("tip-err").textContent = "";
+    tipPct = v;
+    pressTip(null);
+  }
+  recalc();
+});
+
+if (lang !== DEFAULT_LANG) applyLang();
+</script>
+</body>
+</html>

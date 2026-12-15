@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de taxes de vente au Canada (TPS, TVQ, TVH)</title>
+<meta name="description" content="Calculateurs gratuits de taxes de vente par province : TPS + TVQ au Québec, TVH en Ontario. Avec pourboire, en français et en anglais.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230f7b5f%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%25%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--text:#1d2420;--muted:#5f6b64;--line:#e2e6e3;--accent:#0f7b5f;--accent-soft:#e3f3ed;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--card:#1b201d;--text:#e8ece9;--muted:#9aa69f;--line:#2c3430;--accent:#4cc9a0;--accent-soft:#1d3a30;--err:#f2b8b5}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
+.back{color:var(--accent);text-decoration:none;font-size:.9rem}
+h1{font-size:1.35rem;margin:12px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:10px;margin-bottom:16px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:10px 6px;border-radius:8px;font-size:.88rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.amount{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card)}
+.amount:focus-within{border-color:var(--accent)}
+.amount span{color:var(--muted);font-size:1.2rem}
+.amount input{flex:1;border:0;background:transparent;color:var(--text);font-size:1.6rem;padding:12px 8px;outline:none;min-width:0}
+.err{color:var(--err);font-size:.85rem;min-height:1.2em;margin:6px 0 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}
+.row.total{font-size:1.2rem;font-weight:700;color:var(--accent)}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.tips button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.95rem}
+.tips button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tips input{width:96px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--card);color:var(--text);font-size:.95rem}
+.tips input:focus{outline:none;border-color:var(--accent)}
+.check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text);margin:8px 0 4px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+h2{font-size:1.05rem;margin:0 0 8px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+.prov{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prov:hover{border-color:var(--accent)}
+.prov b{font-size:1.1rem}
+.prov small{display:block;color:var(--muted);font-size:.9rem}
+.prov .arrow{color:var(--accent);font-size:1.3rem}
+.soon{color:var(--muted);font-size:.9rem;text-align:center;margin:16px 0}
+footer{font-size:.8rem;color:var(--muted);text-align:center;margin-top:24px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <button class="lang" id="lang" type="button" aria-label="English">EN</button>
+  </div>
+  <h1 data-i18n="title">Calculateur de taxes de vente</h1>
+  <p class="sub" data-i18n="subtitle">Choisissez votre province</p>
+  <a class="prov" href="quebec.html"><span><b data-i18n="quebec">Québec</b><small data-i18n="quebecSub">TPS + TVQ · 14,975 %</small></span><span class="arrow" aria-hidden="true">→</span></a>
+  <a class="prov" href="ontario.html"><span><b data-i18n="ontario">Ontario</b><small data-i18n="ontarioSub">TVH · 13 %</small></span><span class="arrow" aria-hidden="true">→</span></a>
+  <p class="soon" data-i18n="soon">Autres provinces : bientôt</p>
+  <footer><p data-i18n="disclaimer">Outil indépendant, non affilié au gouvernement. À titre informatif seulement.</p></footer>
+</main>
+<script>
+const T = {"fr": {"docTitle": "Calculateur de taxes de vente au Canada (TPS, TVQ, TVH)", "metaDesc": "Calculateurs gratuits de taxes de vente par province : TPS + TVQ au Québec, TVH en Ontario. Avec pourboire, en français et en anglais.", "langBtn": "EN", "langLabel": "English", "title": "Calculateur de taxes de vente", "subtitle": "Choisissez votre province", "quebec": "Québec", "quebecSub": "TPS + TVQ · 14,975 %", "ontario": "Ontario", "ontarioSub": "TVH · 13 %", "soon": "Autres provinces : bientôt", "disclaimer": "Outil indépendant, non affilié au gouvernement. À titre informatif seulement."}, "en": {"docTitle": "Canadian Sales Tax Calculator (GST, QST, HST)", "metaDesc": "Free sales tax calculators by province: GST + QST in Quebec, HST in Ontario. With tip, in English and French.", "langBtn": "FR", "langLabel": "Français", "title": "Sales tax calculator", "subtitle": "Choose your province", "quebec": "Quebec", "quebecSub": "GST + QST · 14.975%", "ontario": "Ontario", "ontarioSub": "HST · 13%", "soon": "Other provinces: coming soon", "disclaimer": "Independent tool, not affiliated with any government. For information only."}};
+const DEFAULT_LANG = "fr";
+const $ = id => document.getElementById(id);
+
+function getLang() {
+  try {
+    const saved = localStorage.getItem("ca-tax-lang");
+    if (saved === "fr" || saved === "en") return saved;
+  } catch (e) {}
+  const nav = (navigator.language || "").toLowerCase();
+  if (nav.startsWith("fr")) return "fr";
+  if (nav.startsWith("en")) return "en";
+  return DEFAULT_LANG;
+}
+function saveLang() {
+  try { localStorage.setItem("ca-tax-lang", lang); } catch (e) {}
+}
+
+let lang = getLang();
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.docTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  $("lang").textContent = t.langBtn;
+  $("lang").setAttribute("aria-label", t.langLabel);
+}
+$("lang").addEventListener("click", () => { lang = lang === "fr" ? "en" : "fr"; saveLang(); applyLang(); });
+if (lang !== DEFAULT_LANG) applyLang();
+</script>
+</body>
+</html>
